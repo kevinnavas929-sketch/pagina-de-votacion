@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Evaluación Social</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', sans-serif;
+      background-color: #0d1b2a;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(to right, #0a2e59, #123d6b);
+      color: white;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 60px;
+      border-radius: 50%;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    main {
+      margin-top: 120px;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1f2d44;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      padding: 25px;
+      max-width: 600px;
+      width: 100%;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: #70a1ff;
+      margin-bottom: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #ccd0d5;
+      border-radius: 6px;
+      font-size: 16px;
+      background-color: #ffffff;
+      color: #1c1e21;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      background-color: #0077b6;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #023e8a;
+    }
+
+    .volver {
+      background-color: #52b788;
+    }
+
+    .volver:hover {
+      background-color: #40916c;
+    }
+
+    .pagina { display: none; }
+    .pagina.active { display: block; }
+
+    canvas {
+      margin-top: 20px;
+      display: block;
+      margin: auto;
+      background: #0d1b2a;
+      border-radius: 6px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #3a506b;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 40px;
+      background-color: #1b263b;
+      text-align: center;
+      padding: 20px;
+      color: white;
+      font-size: 16px;
+    }
+
+    footer a {
+      margin: 0 10px;
+      color: inherit;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- Reemplaza el src con la URL de tu logo personalizado -->
+  <img src="https://cdn-icons-png.flaticon.com/512/12278/12278438.png" alt="Logo" />
+  <h1>Reconocimiento y Evaluación Social</h1>
+</header>
+
+<main>
+  <!-- Registro -->
+  <div class="card pagina active" id="registro">
+    <h2>Registro</h2>
+    <input type="text" id="nombre" placeholder="Nombre completo" />
+    <input type="text" id="cedula" placeholder="Cédula" />
+    <select id="rol">
+      <option value="" disabled selected>Selecciona tu rol</option>
+      <option value="evaluador">Evaluador</option>
+      <option value="evaluado">Evaluado</option>
+      <option value="aprobador">Aprobador</option>
+    </select>
+    <button onclick="registrar()">Ingresar</button>
+  </div>
+
+  <!-- Evaluador -->
+  <div class="card pagina" id="evaluador">
+    <h2>Panel del Evaluador</h2>
+    <button onclick="mostrarVotacion()">Mostrar gráfico de votaciones</button>
+    <div id="grafico"></div>
+    <button onclick="mostrarPremios()">Ver premiación</button>
+    <button class="volver" onclick="volverAlInicio()">Volver al Inicio</button>
+  </div>
+
+  <!-- Evaluado -->
+  <div class="card pagina" id="evaluado">
+    <h2>Panel del Evaluado</h2>
+    <p>Tu participación ha sido registrada. Espera los resultados.</p>
+    <button class="volver" onclick="volverAlInicio()">Volver al Inicio</button>
+  </div>
+
+  <!-- Aprobador -->
+  <div class="card pagina" id="aprobador">
+    <h2>Panel del Aprobador</h2>
+    <p>Revisa los resultados antes de aprobar.</p>
+    <button class="volver" onclick="volverAlInicio()">Volver al Inicio</button>
+  </div>
+
+  <!-- Premiación -->
+  <div class="card pagina" id="premiacion">
+    <h2>Ganadores</h2>
+    <ul id="ganadores"></ul>
+    <button class="volver" onclick="volverAlInicio()">Volver al Inicio</button>
+  </div>
+</main>
+
+<!-- Pie de página con redes sociales -->
+<footer>
+  <p>Conéctate con nosotros</p>
+  <div style="margin-top: 10px;">
+    <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram fa-2x" style="color:#E1306C;"></i></a>
+    <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook fa-2x" style="color:#3b5998;"></i></a>
+    <a href="https://tiktok.com/" target="_blank"><i class="fab fa-tiktok fa-2x" style="color:#ffffff;"></i></a>
+    <a href="https://twitter.com/" target="_blank"><i class="fab fa-x-twitter fa-2x" style="color:#1DA1F2;"></i></a>
+    <a href="https://youtube.com/" target="_blank"><i class="fab fa-youtube fa-2x" style="color:#FF0000;"></i></a>
+  </div>
+  <p style="margin-top:15px; font-size:14px;">© 2025 Plataforma de Evaluación Social</p>
+</footer>
+
+<script>
+  let usuarios = [];
+  let votos = {
+    "Usuario1": 4,
+    "Usuario2": 9,
+    "Usuario3": 6
+  };
+
+  function registrar() {
+    const nombre = document.getElementById('nombre').value;
+    const cedula = document.getElementById('cedula').value;
+    const rol = document.getElementById('rol').value;
+
+    if (!nombre || !cedula || !rol) {
+      alert("Completa todos los campos.");
+      return;
+    }
+
+    usuarios.push({ nombre, cedula, rol });
+    cambiarPagina(rol);
+  }
+
+  function cambiarPagina(id) {
+    document.querySelectorAll('.pagina').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function mostrarVotacion() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 300;
+    canvas.height = 300;
+    const ctx = canvas.getContext('2d');
+    let total = Object.values(votos).reduce((a, b) => a + b, 0);
+    let inicio = 0;
+    Object.entries(votos).forEach(([usuario, cantidad], i) => {
+      let angulo = (cantidad / total) * 2 * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(150, 150);
+      ctx.arc(150, 150, 100, inicio, inicio + angulo);
+      ctx.fillStyle = `hsl(${i * 80}, 70%, 55%)`;
+      ctx.fill();
+      inicio += angulo;
+    });
+    const contenedor = document.getElementById('grafico');
+    contenedor.innerHTML = '';
+    contenedor.appendChild(canvas);
+  }
+
+  function mostrarPremios() {
+    cambiarPagina('premiacion');
+    const ul = document.getElementById('ganadores');
+    ul.innerHTML = '';
+    Object.entries(votos)
+      .sort((a, b) => b[1] - a[1])
+      .forEach(([usuario]) => {
+        const li = document.createElement('li');
+        li.textContent = usuario;
+        ul.appendChild(li);
+      });
+  }
+
+  function volverAlInicio() {
+    document.querySelectorAll('.pagina').forEach(p => p.classList.remove('active'));
+    document.getElementById('registro').classList.add('active');
+  }
+</script>
+
+</body>
+</html>
